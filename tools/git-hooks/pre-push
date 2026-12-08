@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs the EditMode tests before every git push and stops the push if one fails.
+# Turn on once per laptop:   git config core.hooksPath tools/git-hooks
+# Skip it for one push:      git push --no-verify
+echo "pre-push: running EditMode tests (close the Unity Editor first)..."
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/run-tests.ps1
+code=$?
+if [ "$code" -ne 0 ]; then
+  echo "pre-push: push stopped. Fix the failing tests, or close Unity if it is open."
+  exit 1
+fi
+exit 0
